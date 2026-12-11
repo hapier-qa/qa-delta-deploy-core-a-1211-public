@@ -3,10 +3,13 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.qa-row28
-      args:
-        QA_BUILD_SENTINEL: ${QA_BUILD_SENTINEL}
+      secrets:
+        - source: build-sentinel
+          target: qa-build
     healthcheck:
-      test: ["CMD-SHELL", "test -f /qa-build-observed && ! printenv QA_BUILD_SENTINEL >/dev/null"]
+      test: [CMD-SHELL, 'test -f /qa-build-observed && ! printenv QA_BUILD_SENTINEL >/dev/null && test ! -e /run/secrets/qa-build']
       interval: 2s
-      timeout: 1s
       retries: 5
+secrets:
+  build-sentinel:
+    environment: QA_BUILD_SENTINEL
