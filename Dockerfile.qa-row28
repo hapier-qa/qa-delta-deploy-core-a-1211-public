@@ -1,0 +1,3 @@
+FROM nginx:alpine
+ARG QA_BUILD_SENTINEL
+RUN test -n "$QA_BUILD_SENTINEL" && touch /qa-build-observed
