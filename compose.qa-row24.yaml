@@ -1,0 +1,11 @@
+services:
+  web:
+    image: nginx:alpine
+    restart: unless-stopped
+    volumes:
+      - ./row24-code.txt:/usr/share/nginx/html/code.txt:ro
+      - ./row24-data:/usr/share/nginx/html/data
+    healthcheck:
+      test: [CMD-SHELL, 'wget -qO- http://127.0.0.1/code.txt >/dev/null']
+      interval: 2s
+      retries: 5
