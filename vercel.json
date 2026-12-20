@@ -3,5 +3,6 @@
   "git": {
     "deploymentEnabled": false
   },
-  "buildCommand": "sleep 90"
+  "buildCommand": "sleep 120 && mkdir -p public && cp index.html public/index.html",
+  "outputDirectory": "public"
 }
