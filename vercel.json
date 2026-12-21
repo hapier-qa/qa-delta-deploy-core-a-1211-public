@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": false
+  },
+  "buildCommand": "sleep 120 && mkdir -p public && cp index.html public/index.html",
+  "outputDirectory": "public"
+}
