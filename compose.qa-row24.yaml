@@ -2,6 +2,9 @@ services:
   web:
     image: nginx:alpine
     restart: unless-stopped
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT:
+      OTEL_EXPORTER_OTLP_HEADERS:
     volumes:
       - ./row24-code.txt:/usr/share/nginx/html/code.txt:ro
       - ./row24-data:/usr/share/nginx/html/data
